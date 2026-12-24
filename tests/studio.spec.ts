@@ -65,7 +65,11 @@ test.describe("写作台", () => {
       "content",
       "noindex, nofollow",
     );
-    await expect(page.locator('a[href="/studio"]')).toHaveCount(0);
+    await expect(page.locator('header a[href="/studio"]')).toHaveCount(0);
+    const footerStudio = page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "写作台", exact: true });
+    await expect(footerStudio).toHaveAttribute("href", "/studio");
 
     const robots = await request.get("/robots.txt");
     expect(await robots.text()).toContain("Disallow: /studio");

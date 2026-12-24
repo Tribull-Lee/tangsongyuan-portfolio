@@ -98,7 +98,18 @@ export function SiteFooter() {
       <div className="border-t border-white/15">
         <div className="site-container flex flex-col gap-2 py-5 text-xs leading-6 text-white/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {site.year} {site.name} 以代码与文字记录学习</p>
-          <p>React · TypeScript · Vite</p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <p>React · TypeScript · Vite</p>
+            <span aria-hidden="true" className="text-white/25">
+              ·
+            </span>
+            <Link
+              to="/studio"
+              className="text-white/60 underline decoration-white/25 underline-offset-4 transition-colors duration-300 hover:text-white hover:decoration-white/60"
+            >
+              写作台
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

@@ -43,7 +43,7 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 | `/notes/:slug` | 笔记详情 | Markdown、代码高亮、行内代码、图片、GFM 表格、上下篇 |
 | `/essays` | 随笔 | 3 篇示例随笔、日期倒序、加载 / 空 / 错误状态 |
 | `/essays/:slug` | 随笔详情 | Markdown 正文、上一篇 / 下一篇 |
-| `/studio` | 写作台 | 仅站主的 GitHub 账号可登录；可新增笔记或随笔并提交到 GitHub，`noindex`，不出现在导航或 sitemap |
+| `/studio` | 写作台 | 仅站主的 GitHub 账号可登录；可新增笔记或随笔并提交到 GitHub，`noindex`，不出现在主导航或 sitemap；页脚底部有低调的「写作台」入口 |
 | `/404` 与未知路径 | 404 | `404 · 页面未找到`；未知的项目 / 笔记 / 随笔 slug 使用对应类型的 404，`noindex` |
 
 所有路径都支持直接刷新（SPA fallback 由部署环境提供；Vite dev / preview 已内置）。
@@ -88,7 +88,7 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 
 ### 写作台：`/studio`
 
-- 只允许 GitHub 账号 `Tribull-Lee` 登录；未登录用户只能看到登录入口，不能读取或调用写入接口。页面不加入导航与 sitemap，并设为 `noindex`。
+- 只允许 GitHub 账号 `Tribull-Lee` 登录；未登录用户只能看到登录入口，不能读取或调用写入接口。页面不加入主导航与 sitemap，并设为 `noindex`；页脚底部保留一个低调的「写作台」入口。
 - 登录后可选择新增笔记或随笔，填写标题、日期、slug、摘要和正文（笔记另有标签）。摘要留空时自动取正文开头；阅读时间自动估算；slug 默认随机建议，可手动修改。
 - 提交后通过 GitHub Contents API 在 `main` 创建 `src/content/{notes|essays}/<slug>.md`。一次提交只创建一篇；已有 slug 不会被覆盖。Cloudflare Pages 随后自动构建。
 - 第一版只支持新增，不支持在后台编辑、删除、草稿、图片上传或定时发布。

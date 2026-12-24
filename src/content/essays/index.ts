@@ -1,6 +1,4 @@
-import libraryWindow from "./library-window.md?raw";
-import walkingThoughts from "./walking-thoughts.md?raw";
-import writeItDown from "./write-it-down.md?raw";
+import { parseMarkdownDocument } from "../../lib/markdownFrontmatter";
 
 export type Essay = {
   slug: string;
@@ -11,35 +9,48 @@ export type Essay = {
   content: string;
 };
 
-export const essays: Essay[] = [
-  {
-    slug: "library-window",
-    title: "在图书馆靠窗的位置",
-    date: "2026-12-08",
-    readingMinutes: 4,
-    excerpt:
-      "下午四点以后，光会慢慢斜进来。坐在窗边，读一些和课业没有直接关系的东西，让注意力重新有一块空白。",
-    content: libraryWindow,
-  },
-  {
-    slug: "write-it-down",
-    title: "把问题写下来之后",
-    date: "2026-11-16",
-    readingMinutes: 4,
-    excerpt:
-      "写下来不等于解决，但它会让问题从一团雾变成有边界的东西。关于把想法写在纸上的一点体会。",
-    content: writeItDown,
-  },
-  {
-    slug: "walking-thoughts",
-    title: "散步时想到的事",
-    date: "2026-10-27",
-    readingMinutes: 3,
-    excerpt:
-      "合上电脑，出去走一段路，不带明确的目的地。很多想不明白的问题，会在脚步之间慢慢松开。",
-    content: walkingThoughts,
-  },
-].sort((a, b) => b.date.localeCompare(a.date));
+const markdownFiles = import.meta.glob("./*.md", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as Record<string, string>;
+
+function readString(data: Record<string, unknown>, key: string, file: string) {
+  const value = data[key];
+  if (typeof value !== "string" || !value.trim()) {
+    throw new Error(`${file} 缺少有效的 ${key} 字段。`);
+  }
+  return value.trim();
+}
+
+function readEssay(file: string, raw: string): Essay {
+  const slug = file.replace(/\.md$/, "");
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+    throw new Error(`${file} 的文件名必须是小写字母、数字和连字符组成的 slug。`);
+  }
+
+  const { data, content } = parseMarkdownDocument(raw, file);
+  if (
+    typeof data.readingMinutes !== "number" ||
+    !Number.isFinite(data.readingMinutes) ||
+    data.readingMinutes < 1
+  ) {
+    throw new Error(`${file} 的 readingMinutes 必须是正数。`);
+  }
+
+  return {
+    slug,
+    title: readString(data, "title", file),
+    date: readString(data, "date", file),
+    excerpt: readString(data, "excerpt", file),
+    readingMinutes: Math.round(data.readingMinutes),
+    content,
+  };
+}
+
+export const essays: Essay[] = Object.entries(markdownFiles)
+  .map(([file, raw]) => readEssay(file.replace(/^\.\//, ""), raw))
+  .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 
 export function getEssayBySlug(slug: string | undefined) {
   return essays.find((essay) => essay.slug === slug);

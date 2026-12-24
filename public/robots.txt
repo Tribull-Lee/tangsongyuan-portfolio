@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /404
+Disallow: /studio
+Disallow: /api/studio
 
 Sitemap: https://tangsongyuan-portfolio.pages.dev/sitemap.xml

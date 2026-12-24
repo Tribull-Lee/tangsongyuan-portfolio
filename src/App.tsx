@@ -10,6 +10,7 @@ const NotesPage = lazy(() => import("./pages/NotesPage"));
 const NoteDetailPage = lazy(() => import("./pages/NoteDetailPage"));
 const EssaysPage = lazy(() => import("./pages/EssaysPage"));
 const EssayDetailPage = lazy(() => import("./pages/EssayDetailPage"));
+const StudioPage = lazy(() => import("./pages/StudioPage"));
 const NotFoundPage = lazy(() => import("./pages/NotFoundPage"));
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
           <Route path="notes/:slug" element={<NoteDetailPage />} />
           <Route path="essays" element={<EssaysPage />} />
           <Route path="essays/:slug" element={<EssayDetailPage />} />
+          <Route path="studio" element={<StudioPage />} />
           <Route path="404" element={<NotFoundPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

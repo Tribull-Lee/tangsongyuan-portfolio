@@ -1,3 +1,15 @@
+---
+title: React 性能笔记：先定位，再优化重渲染
+date: 2026-12-06
+excerpt: 重渲染不等于 DOM 更新。与其给每个函数包一层 memo，不如先找到真正昂贵的提交，再决定把状态放低还是做记忆化。
+tags:
+  - React
+  - 性能
+readingMinutes: 6
+image: /images/notes/react-rerender.svg
+imageAlt: React 更新流程示意图：状态变化触发重渲染、差异比较和 DOM 提交三个阶段。
+---
+
 React 页面变慢时，最容易听到的建议是「加个 `memo`」或「把函数包进 `useCallback`」。这些工具当然有用，但它们并不理解你的组件，只是在比较依赖是否变化。真正应该先回答的问题是：哪一次渲染变贵了，它为什么会发生？
 
 ## 重渲染不等于 DOM 更新

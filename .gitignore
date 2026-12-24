@@ -3,6 +3,9 @@ dist
 .env
 .env.local
 .env.*.local
+.dev.vars
+.wrangler
+.npm-cache
 .qa
 test-results
 playwright-report

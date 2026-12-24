@@ -270,13 +270,22 @@ test.describe("SEO 静态文件与素材", () => {
     expect(sitemap).not.toContain("/404");
     expect(sitemap).not.toContain("/works");
     expect(sitemap).not.toContain("/journal");
-    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(19);
+    expect(sitemap).not.toContain("/studio");
+    const { readdir } = await import("node:fs/promises");
+    const noteCount = (await readdir("src/content/notes")).filter((name) =>
+      name.endsWith(".md"),
+    ).length;
+    const essayCount = (await readdir("src/content/essays")).filter((name) =>
+      name.endsWith(".md"),
+    ).length;
+    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(12 + noteCount + essayCount);
 
     const robotsResponse = await request.get("/robots.txt");
     expect(robotsResponse.ok()).toBe(true);
     const robots = await robotsResponse.text();
     expect(robots).toContain("User-agent: *");
     expect(robots).toContain("Allow: /");
+    expect(robots).toContain("Disallow: /studio");
     expect(robots).toContain("Sitemap: https://tangsongyuan-portfolio.pages.dev/sitemap.xml");
 
     const ogResponse = await request.get("/og-cover.png");

@@ -5,11 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build",
+    "dev:studio": "npm run build && wrangler pages dev dist --port 8788 --ip 127.0.0.1 --compatibility-date=2026-12-24",
+    "build": "tsc --noEmit && vite build && node scripts/generate-sitemap.mjs",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
     "test:e2e": "npm run build && playwright test",
-    "test": "npm run test:e2e",
+    "test": "npm run test:unit && npm run test:e2e",
     "artwork": "python scripts/generate-artwork.py"
   },
   "dependencies": {
@@ -23,7 +25,8 @@
     "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.8",
     "rehype-highlight": "^7.0.2",
-    "remark-gfm": "^4.0.1"
+    "remark-gfm": "^4.0.1",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
@@ -38,6 +41,8 @@
     "postcss": "^8.5.35",
     "tailwindcss": "^3.4.19",
     "typescript": "~5.9.3",
-    "vite": "^8.4.5"
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
   }
 }

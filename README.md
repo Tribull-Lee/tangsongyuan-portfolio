@@ -2,14 +2,14 @@
 
 一个以极简工程编辑风呈现的个人网站：首屏为 100svh 海报构图，包含暖灰背景、居中透明人像、超大 `TANG SONG YUAN` 背景字与底部细线。全站包含首页、关于、项目、笔记、随笔五个板块。
 
-全站界面为简体中文；代码、技术栈名与平台品牌名保留英文。项目基于 Vite + React + TypeScript + Tailwind CSS，内容来自本地结构化文件。
+全站界面为简体中文；代码、技术栈名与平台品牌名保留英文。项目基于 Vite + React + TypeScript + Tailwind CSS；笔记和随笔是带 frontmatter 的本地 Markdown 文件，站主可通过站内写作台提交新文章。
 
 - 开发地址：<http://127.0.0.1:5173/>
 - 线上地址（Cloudflare Pages，已部署）：<https://tangsongyuan-portfolio.pages.dev/>
 - 技术栈：Vite 8、React 19、TypeScript 5.9、React Router 7、Tailwind CSS 3
-- Markdown：react-markdown、remark-gfm、rehype-highlight、highlight.js
+- Markdown：react-markdown、remark-gfm、rehype-highlight、highlight.js；frontmatter 使用 `yaml`
 - 字体：Fontsource 本地字体；Noto Sans SC（中文正文）、Instrument Sans（拉丁展示字）、JetBrains Mono（等宽元信息与代码）
-- 测试：Playwright、`@axe-core/playwright`、`pngjs`
+- 测试：Playwright、`@axe-core/playwright`、Vitest、`pngjs`；Cloudflare Pages Functions 本地调试使用 Wrangler
 
 ## 快速开始
 
@@ -22,9 +22,12 @@ npm run dev
 
 ```bash
 npm run typecheck   # TypeScript 检查
-npm run build       # 类型检查并生成 dist/
+npm run build       # 类型检查、生成 dist/ 与 sitemap
 npm run preview     # 预览 dist，默认 http://127.0.0.1:4173/
+npm run test:unit   # 内容模型、校验、会话与新增文章接口单测
 npm run test:e2e    # 构建 + 全部 Playwright / Axe 测试
+npm test            # 单测 + 端到端测试
+npm run dev:studio  # 构建后本地运行带 Pages Functions 的写作台（需 .dev.vars）
 npm run artwork     # 可选：重新生成示例项目封面、图版与笔记示意图
 ```
 
@@ -40,6 +43,7 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 | `/notes/:slug` | 笔记详情 | Markdown、代码高亮、行内代码、图片、GFM 表格、上下篇 |
 | `/essays` | 随笔 | 3 篇示例随笔、日期倒序、加载 / 空 / 错误状态 |
 | `/essays/:slug` | 随笔详情 | Markdown 正文、上一篇 / 下一篇 |
+| `/studio` | 写作台 | 仅站主的 GitHub 账号可登录；可新增笔记或随笔并提交到 GitHub，`noindex`，不出现在导航或 sitemap |
 | `/404` 与未知路径 | 404 | `404 · 页面未找到`；未知的项目 / 笔记 / 随笔 slug 使用对应类型的 404，`noindex` |
 
 所有路径都支持直接刷新（SPA fallback 由部署环境提供；Vite dev / preview 已内置）。
@@ -72,15 +76,23 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 
 ### 技术笔记：`src/content/notes/`
 
-- 4 篇示例笔记：React 性能、Git 工作流、HTTP 缓存、数据结构。元信息在 `index.ts`，正文为同名 Markdown 文件。
+- 4 篇示例笔记：React 性能、Git 工作流、HTTP 缓存、数据结构。每篇文件的名称就是 slug，元信息在 Markdown 顶部的 YAML frontmatter 中（`title`、`date`、`excerpt`、`tags`、`readingMinutes`、可选 `image` / `imageAlt`），正文位于 frontmatter 后。`index.ts` 用 `import.meta.glob` 自动读取并排序，不再需要手工维护数组。
 - 支持 Markdown 标题、引用、行内代码、带语言名的 fenced code block（highlight.js 高亮）、GFM 表格、图片与链接；原始 HTML 不解析。
 - 宽表格、代码块和图片在窄屏中自身滚动，不撑开页面。图片在 `public/images/notes/`。
-- 新增笔记需新建 Markdown、在 `index.ts` import 并加入数组，再把 `/notes/<slug>` 加入 `public/sitemap.xml`。
+- 站主可以登录 `/studio` 新增笔记；也可手工新建 `src/content/notes/<slug>.md`。保存后 Cloudflare Pages 自动构建，`scripts/generate-sitemap.mjs` 会从内容生成 `dist/sitemap.xml`。
 
 ### 随笔：`src/content/essays/`
 
 - 3 篇示例随笔（在图书馆靠窗的位置 / 把问题写下来之后 / 散步时想到的事），是演示文稿，不代表本人真实经历；发布前请替换或删除。
-- 正文为 Markdown，元信息在 `index.ts`；新增后更新 sitemap。
+- 正文为 Markdown，元信息在 frontmatter 中（`title`、`date`、`excerpt`、`readingMinutes`）。新增方式与笔记相同。
+
+### 写作台：`/studio`
+
+- 只允许 GitHub 账号 `Tribull-Lee` 登录；未登录用户只能看到登录入口，不能读取或调用写入接口。页面不加入导航与 sitemap，并设为 `noindex`。
+- 登录后可选择新增笔记或随笔，填写标题、日期、slug、摘要和正文（笔记另有标签）。摘要留空时自动取正文开头；阅读时间自动估算；slug 默认随机建议，可手动修改。
+- 提交后通过 GitHub Contents API 在 `main` 创建 `src/content/{notes|essays}/<slug>.md`。一次提交只创建一篇；已有 slug 不会被覆盖。Cloudflare Pages 随后自动构建。
+- 第一版只支持新增，不支持在后台编辑、删除、草稿、图片上传或定时发布。
+- 实现入口为 `functions/api/studio/[[path]].ts`；共享字段校验在 `src/lib/studio.ts`。GitHub access token 只保存在加密的 HttpOnly Cookie 中，浏览器脚本读不到。
 
 ### 简历：`public/resume.pdf` 与 `resume/`
 
@@ -107,13 +119,15 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 ## 测试
 
 ```bash
+npm run test:unit
 npm run test:e2e
 ```
 
-- 当前 **28 项** Playwright 测试，分为无障碍 / SEO（6）、首屏与导航（8）、页面与内容（14）。
-- 覆盖：全部保留路由直接刷新与中文 SEO、7 个项目详情、4 篇笔记详情、3 篇随笔详情、390px 无横向溢出、列表加载 / 空 / 错误 / 重试、项目筛选、Markdown / 高亮 / 表格 / 图片、关于页奖项与时间线、简历下载与回退、首屏构图 / 动画 / 减少动画、移动抽屉与焦点、邮箱弹窗，以及 `/contact` 已移除并返回 404 的回归检查。
+- 当前 **32 项** Playwright 测试，分为无障碍 / SEO（6）、首屏与导航（8）、页面与内容（14）、写作台（4）；另有 **16 项** Vitest 单测。
+- Playwright 覆盖：全部保留路由直接刷新与中文 SEO、7 个项目详情、4 篇笔记详情、3 篇随笔详情、390px 无横向溢出、列表加载 / 空 / 错误 / 重试、项目筛选、Markdown / 高亮 / 表格 / 图片、关于页奖项与时间线、简历下载与回退、首屏构图 / 动画 / 减少动画、移动抽屉与焦点、邮箱弹窗，以及 `/contact` 已移除并返回 404 的回归检查；写作台部分覆盖登录入口、`noindex`、Markdown 预览、新增请求体、字段校验、提交成功状态与移动端布局。
+- Vitest 覆盖：frontmatter 往返、slug / 日期 / 字段校验、摘要与阅读时间、Cookie 加密、GitHub OAuth state、新增笔记 / 随笔的 GitHub 提交、slug 冲突、未登录与跨站请求拒绝。
 - Axe WCAG A/AA 全流程 0 违规，console error / 未处理 Promise rejection 0。
-- 最近一次执行（2026-12-24）：`npm run typecheck` 通过，`npm run build` 通过，`npm run test:e2e` 全部通过。
+- 最近一次执行（2026-12-24）：`npm run typecheck` 通过，`npm run build` 通过，`npm test` 全部通过。
 
 ## 部署（Cloudflare Pages）
 
@@ -121,8 +135,11 @@ npm run test:e2e
 - 构建设置：根目录 `/`，构建命令 `npm run build`，输出目录 `dist`；Node 版本由 `.nvmrc`（24）声明，并在 Pages 项目环境变量中设置 `NODE_VERSION=24`。
 - `public/_headers` 提供安全响应头，并为带内容哈希的 `/assets/*` 设置长期缓存。
 - 这是纯前端 SPA。Cloudflare Pages 在项目没有顶层 `404.html` 时会自动把未知路径回退到 `index.html`，因此不添加 `_redirects`，避免重写循环；上线后需要实际验证深链直接打开和刷新。
-- 当前线上地址是 `https://tangsongyuan-portfolio.pages.dev`。以后接入自定义域名时，在 Pages 项目的 Custom domains 中添加域名，并同步替换 `site.url`、`index.html`、`public/sitemap.xml`、`public/robots.txt` 与测试中的地址。
-- 站点没有数据库、CMS、用户系统或评论；联系使用邮箱与社交链接。
+- 当前线上地址是 `https://tangsongyuan-portfolio.pages.dev`。以后接入自定义域名时，在 Pages 项目的 Custom domains 中添加域名，并同步替换 `site.url`、`index.html`、`scripts/generate-sitemap.mjs`、`public/robots.txt`、`STUDIO_ORIGIN`、GitHub OAuth App 的回调地址与测试中的地址。
+- `functions/` 是 Cloudflare Pages Functions：`/api/studio/login`、`/callback`、`/session`、`/logout`、`/posts`。项目没有数据库或一般用户系统；只有站主的写作台登录会话和 GitHub API 写入。
+- 生产环境变量：`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（Secret）、`SESSION_SECRET`（Secret，至少 32 字节随机值）、`STUDIO_ALLOWED_GITHUB_LOGIN=Tribull-Lee`、`STUDIO_ORIGIN=https://tangsongyuan-portfolio.pages.dev`。
+- GitHub OAuth App（不是 GitHub App）的 Homepage URL 填 `https://tangsongyuan-portfolio.pages.dev/studio`，Authorization callback URL 填 `https://tangsongyuan-portfolio.pages.dev/api/studio/callback`；登录时申请 `public_repo read:user`。修改这些环境变量后需要触发一次新的 Pages 部署。
+- 本地运行 `npm run dev:studio` 前，复制 `.dev.vars.example` 为 `.dev.vars` 并填写测试用值；`.dev.vars` 已被忽略，不要提交真实密钥。普通 `npm run dev` 只启动纯前端，不会提供写作台接口。
 
 上线验证（2026-12-24）：Cloudflare Pages 构建成功；真实浏览器检查了 `/`、`/about`、`/projects`、`/projects/online-address-book`、`/notes/react-rerender-notes`、`/essays/library-window` 直接访问，标题、h1、canonical、OG 与资源均正常；`/contact` 在站内显示 404；`/resume.pdf`、`/sitemap.xml`、`/robots.txt`、`/og-cover.png` 可访问；console error 0；`_headers` 中的安全头和 `/assets/*` 的长期缓存已生效。
 

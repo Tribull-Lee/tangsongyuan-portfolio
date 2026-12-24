@@ -1,0 +1,5 @@
+GITHUB_CLIENT_ID=replace-with-your-github-oauth-client-id
+GITHUB_CLIENT_SECRET=replace-with-your-github-oauth-client-secret
+SESSION_SECRET=replace-with-at-least-32-random-characters
+STUDIO_ALLOWED_GITHUB_LOGIN=Tribull-Lee
+STUDIO_ORIGIN=http://127.0.0.1:8788

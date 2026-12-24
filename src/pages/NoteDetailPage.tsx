@@ -33,8 +33,12 @@ export default function NoteDetailPage() {
         <div className="mx-auto mt-12 max-w-6xl">
           <p className="eyebrow flex-wrap">
             {formatDateDot(note.date)}
-            <span aria-hidden="true">/</span>
-            {note.tags.join(" · ")}
+            {note.tags.length > 0 && (
+              <>
+                <span aria-hidden="true">/</span>
+                {note.tags.join(" · ")}
+              </>
+            )}
             <span aria-hidden="true">/</span>
             阅读 {note.readingMinutes} 分钟
           </p>

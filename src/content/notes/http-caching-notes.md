@@ -1,3 +1,15 @@
+---
+title: HTTP 缓存：从 Cache-Control 到条件请求
+date: 2026-10-21
+excerpt: 强缓存与协商缓存分别解决什么问题？用 ETag、304 和不同资源的缓存寿命，把浏览器为什么快说清楚。
+tags:
+  - HTTP
+  - 网络
+readingMinutes: 7
+image: /images/notes/http-caching.svg
+imageAlt: HTTP 缓存路径示意图：浏览器与共享缓存先检查新鲜度，过期后带 ETag 向源站发起条件请求。
+---
+
 浏览器看起来「记住」了一个页面，可能意味着它把内容存了起来，也可能意味着它只记住了内容的指纹。HTTP 缓存的核心问题正是这两个：这份响应还能直接用吗？如果不能，能否只问一句「有没有变」，而不用重传整个正文？
 
 ![HTTP 缓存路径示意：浏览器、共享缓存与源站之间，分别经过新鲜度判断与条件请求。](/images/notes/http-caching.svg)

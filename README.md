@@ -138,7 +138,7 @@ npm run test:e2e
 - 当前线上地址是 `https://tangsongyuan-portfolio.pages.dev`。以后接入自定义域名时，在 Pages 项目的 Custom domains 中添加域名，并同步替换 `site.url`、`index.html`、`scripts/generate-sitemap.mjs`、`public/robots.txt`、`STUDIO_ORIGIN`、GitHub OAuth App 的回调地址与测试中的地址。
 - `functions/` 是 Cloudflare Pages Functions：`/api/studio/login`、`/callback`、`/session`、`/logout`、`/posts`。项目没有数据库或一般用户系统；只有站主的写作台登录会话和 GitHub API 写入。
 - 生产环境变量：`GITHUB_CLIENT_ID`、`GITHUB_CLIENT_SECRET`（Secret）、`SESSION_SECRET`（Secret，至少 32 字节随机值）、`STUDIO_ALLOWED_GITHUB_LOGIN=Tribull-Lee`、`STUDIO_ORIGIN=https://tangsongyuan-portfolio.pages.dev`。
-- GitHub OAuth App（不是 GitHub App）的 Homepage URL 填 `https://tangsongyuan-portfolio.pages.dev/studio`，Authorization callback URL 填 `https://tangsongyuan-portfolio.pages.dev/api/studio/callback`；登录时申请 `public_repo read:user`。修改这些环境变量后需要触发一次新的 Pages 部署。
+- GitHub OAuth App（不是 GitHub App）的 Homepage URL 填 `https://tangsongyuan-portfolio.pages.dev/studio`，Authorization callback URL 填 `https://tangsongyuan-portfolio.pages.dev/api/studio/callback`；登录时申请 `public_repo read:user`。创建时关闭 `Expire user access tokens`，因为当前实现没有使用 refresh token，开启后会话会在 token 到期后失效。修改这些环境变量后需要触发一次新的 Pages 部署。
 - 本地运行 `npm run dev:studio` 前，复制 `.dev.vars.example` 为 `.dev.vars` 并填写测试用值；`.dev.vars` 已被忽略，不要提交真实密钥。普通 `npm run dev` 只启动纯前端，不会提供写作台接口。
 
 上线验证（2026-12-24）：Cloudflare Pages 构建成功；真实浏览器检查了 `/`、`/about`、`/projects`、`/projects/online-address-book`、`/notes/react-rerender-notes`、`/essays/library-window` 直接访问，标题、h1、canonical、OG 与资源均正常；`/contact` 在站内显示 404；`/resume.pdf`、`/sitemap.xml`、`/robots.txt`、`/og-cover.png` 可访问；console error 0；`_headers` 中的安全头和 `/assets/*` 的长期缓存已生效。

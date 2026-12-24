@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">网上通讯录管理系统项目封面</title>
+  <desc id="desc">暖纸色背景左侧写着网上通讯录管理系统，右侧是“我的通讯录信息”表单示意图，底部标注 Java Web 课程项目与学生本人资料模块。</desc>
+  <defs>
+    <pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0V100" fill="none" stroke="#c9c3b8" stroke-width="1" opacity="0.34"/>
+    </pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="7" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.13"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="#e8e4db"/>
+  <rect x="80" y="100" width="1440" height="1000" fill="url(#grid)"/>
+  <rect x="80" y="100" width="1440" height="1000" fill="none" stroke="#b7b0a4" stroke-width="2"/>
+
+  <text x="112" y="168" fill="#56625d" font-family="Consolas, 'Courier New', monospace" font-size="25" letter-spacing="4">COURSE PROJECT / 2026.06</text>
+  <line x1="112" y1="198" x2="760" y2="198" stroke="#143d36" stroke-width="2"/>
+
+  <g fill="#0c2925" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-weight="700">
+    <text x="106" y="348" font-size="126" letter-spacing="-6">网上通讯录</text>
+    <text x="106" y="486" font-size="126" letter-spacing="-6">管理系统</text>
+  </g>
+  <text x="114" y="554" fill="#143d36" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="600">学生本人资料模块</text>
+
+  <g fill="#34423e" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="28">
+    <text x="114" y="654">查看与修改本人资料</text>
+    <text x="114" y="696">接口、页面与测试</text>
+  </g>
+
+  <rect x="108" y="764" width="610" height="96" rx="12" fill="#143d36"/>
+  <text x="136" y="824" fill="#ffffff" font-family="Consolas, 'Courier New', monospace" font-size="30">GET / PUT /students/me/contact</text>
+
+  <g fill="#56625d" font-family="Consolas, 'Courier New', monospace" font-size="23">
+    <text x="114" y="944">Java · Spring MVC · MyBatis</text>
+    <text x="114" y="986">MySQL · JSP · JUnit · Maven</text>
+  </g>
+
+  <!-- The interface sketch mirrors the actual JSP field set in the student profile module. -->
+  <g>
+    <rect x="878" y="132" width="586" height="936" rx="22" fill="#f7f4ee" stroke="#c9c3b8" stroke-width="2"/>
+    <path d="M878 154a22 22 0 0 1 22-22h542a22 22 0 0 1 22 22v108H878V154Z" fill="#143d36"/>
+    <text x="918" y="205" fill="#ffffff" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="34" font-weight="600">我的通讯录信息</text>
+    <text x="918" y="240" fill="#c4d1cb" font-family="Consolas, 'Courier New', monospace" font-size="20" letter-spacing="2">STUDENT PROFILE</text>
+    <circle cx="1398" cy="196" r="18" fill="none" stroke="#d4dfda" stroke-width="3"/>
+    <path d="M1390 196h16M1398 188v16" stroke="#d4dfda" stroke-width="3"/>
+
+    <g font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif">
+      <g fill="#56625d" font-size="23">
+        <text x="918" y="310">专业</text>
+        <text x="918" y="400">班级</text>
+        <text x="918" y="490">入学年份</text>
+        <text x="918" y="580">就业单位</text>
+        <text x="918" y="670">城市</text>
+        <text x="918" y="760">联系方式</text>
+        <text x="918" y="850">邮箱</text>
+      </g>
+      <g fill="#dfe3de">
+        <rect x="1030" y="282" width="376" height="46" rx="8"/>
+        <rect x="1030" y="372" width="376" height="46" rx="8"/>
+        <rect x="1030" y="462" width="376" height="46" rx="8"/>
+        <rect x="1030" y="552" width="376" height="46" rx="8"/>
+        <rect x="1030" y="642" width="376" height="46" rx="8"/>
+        <rect x="1030" y="732" width="376" height="46" rx="8"/>
+        <rect x="1030" y="822" width="376" height="46" rx="8"/>
+      </g>
+      <g fill="#17221f" font-size="25">
+        <text x="1050" y="313">计算机科学与技术</text>
+        <text x="1050" y="403">一班</text>
+        <text x="1050" y="493">2023</text>
+        <text x="1050" y="583">—</text>
+        <text x="1050" y="673">南昌</text>
+        <text x="1050" y="763">—</text>
+        <text x="1050" y="853">—</text>
+      </g>
+    </g>
+    <rect x="1030" y="918" width="180" height="62" rx="10" fill="#143d36"/>
+    <text x="1068" y="959" fill="#ffffff" font-family="'Noto Sans SC', 'Microsoft YaHei', sans-serif" font-size="26" font-weight="600">保存资料</text>
+    <text x="1240" y="958" fill="#8f9a94" font-family="Consolas, 'Courier New', monospace" font-size="19">PUT → 200</text>
+  </g>
+
+  <rect width="1600" height="1200" filter="url(#grain)" opacity="0.22" pointer-events="none"/>
+</svg>

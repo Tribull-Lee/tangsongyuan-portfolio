@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /404
+
+Sitemap: https://tangsongyuan-portfolio.pages.dev/sitemap.xml

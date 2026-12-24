@@ -143,6 +143,8 @@ npm run test:e2e
 
 上线验证（2026-12-24）：Cloudflare Pages 构建成功；真实浏览器检查了 `/`、`/about`、`/projects`、`/projects/online-address-book`、`/notes/react-rerender-notes`、`/essays/library-window` 直接访问，标题、h1、canonical、OG 与资源均正常；`/contact` 在站内显示 404；`/resume.pdf`、`/sitemap.xml`、`/robots.txt`、`/og-cover.png` 可访问；console error 0；`_headers` 中的安全头和 `/assets/*` 的长期缓存已生效。
 
+写作台上线验证（2026-12-24）：用 `Tribull-Lee` 的 GitHub 账号通过 OAuth 登录生产环境的 `/studio`，分别创建并自动发布了一篇临时笔记 `studio-verification-note`（提交 `6d133ad`）和一篇临时随笔 `studio-verification-essay`（提交 `70fd9f7`）。Cloudflare Pages 自动构建后，两篇都出现在对应列表、详情、首页最新内容与 sitemap（当时 21 条 URL）；确认后已通过 `d46db1d` 删除，站点恢复为 4 篇笔记、3 篇随笔、sitemap 19 条 URL。未登录的写请求返回 401，跨站 `Origin` 的请求返回 403。
+
 ## 内容状态
 
 - 按当前决定，6 个示例项目（另有 1 个真实项目）、4 篇示例笔记、3 篇示例随笔和关于页的示例时间线仍会公开；`public/resume.pdf` 仍是带占位的草稿。

@@ -5,7 +5,7 @@
 全站界面为简体中文；代码、技术栈名与平台品牌名保留英文。项目基于 Vite + React + TypeScript + Tailwind CSS，内容来自本地结构化文件。
 
 - 开发地址：<http://127.0.0.1:5173/>
-- 线上地址（Cloudflare Pages）：<https://tangsongyuan-portfolio.pages.dev/>
+- 线上地址（Cloudflare Pages，已部署）：<https://tangsongyuan-portfolio.pages.dev/>
 - 技术栈：Vite 8、React 19、TypeScript 5.9、React Router 7、Tailwind CSS 3
 - Markdown：react-markdown、remark-gfm、rehype-highlight、highlight.js
 - 字体：Fontsource 本地字体；Noto Sans SC（中文正文）、Instrument Sans（拉丁展示字）、JetBrains Mono（等宽元信息与代码）
@@ -117,12 +117,14 @@ npm run test:e2e
 
 ## 部署（Cloudflare Pages）
 
-- GitHub 仓库：`Tribull-Lee/tangsongyuan-portfolio`；直接向 `main` 推送即可触发 Cloudflare Pages 的生产部署，其他分支会得到预览地址。
+- GitHub 仓库：`Tribull-Lee/tangsongyuan-portfolio`；站点已由 Cloudflare Pages 连接该仓库的 `main` 分支，之后每次 push 都会自动触发生产部署，其他分支会得到预览地址。
 - 构建设置：根目录 `/`，构建命令 `npm run build`，输出目录 `dist`；Node 版本由 `.nvmrc`（24）声明，并在 Pages 项目环境变量中设置 `NODE_VERSION=24`。
 - `public/_headers` 提供安全响应头，并为带内容哈希的 `/assets/*` 设置长期缓存。
 - 这是纯前端 SPA。Cloudflare Pages 在项目没有顶层 `404.html` 时会自动把未知路径回退到 `index.html`，因此不添加 `_redirects`，避免重写循环；上线后需要实际验证深链直接打开和刷新。
-- 当前首选地址是 `https://tangsongyuan-portfolio.pages.dev`。以后接入自定义域名时，在 Pages 项目的 Custom domains 中添加域名，并同步替换 `site.url`、`index.html`、`public/sitemap.xml`、`public/robots.txt` 与测试中的地址。
+- 当前线上地址是 `https://tangsongyuan-portfolio.pages.dev`。以后接入自定义域名时，在 Pages 项目的 Custom domains 中添加域名，并同步替换 `site.url`、`index.html`、`public/sitemap.xml`、`public/robots.txt` 与测试中的地址。
 - 站点没有数据库、CMS、用户系统或评论；联系使用邮箱与社交链接。
+
+上线验证（2026-12-24）：Cloudflare Pages 构建成功；真实浏览器检查了 `/`、`/about`、`/projects`、`/projects/online-address-book`、`/notes/react-rerender-notes`、`/essays/library-window` 直接访问，标题、h1、canonical、OG 与资源均正常；`/contact` 在站内显示 404；`/resume.pdf`、`/sitemap.xml`、`/robots.txt`、`/og-cover.png` 可访问；console error 0；`_headers` 中的安全头和 `/assets/*` 的长期缓存已生效。
 
 ## 内容状态
 

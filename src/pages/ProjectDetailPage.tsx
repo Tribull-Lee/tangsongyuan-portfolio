@@ -75,7 +75,13 @@ export default function ProjectDetailPage() {
               {padIndex(index + 1)} / {project.tags[0]} / {project.year}
             </p>
             <h1 className="display-title mt-6 text-[clamp(2.9rem,7vw,6.8rem)] leading-[1.05]">
-              {project.title}
+              {project.titleLines
+                ? project.titleLines.map((line) => (
+                    <span key={line} className="inline-block">
+                      {line}
+                    </span>
+                  ))
+                : project.title}
             </h1>
           </div>
           <div className="lg:col-span-4 lg:justify-self-end lg:pb-2">
@@ -253,7 +259,11 @@ export default function ProjectDetailPage() {
                   height={1000}
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[16/10] h-auto w-full border border-ink/10 object-cover"
+                  className={`aspect-[16/10] h-auto w-full border border-ink/10 ${
+                    item.fit === "contain"
+                      ? "bg-paper-soft object-contain"
+                      : "object-cover"
+                  }`}
                 />
                 <figcaption className="mt-3 text-xs leading-6 tracking-[0.04em] text-ink-muted">
                   {item.caption}

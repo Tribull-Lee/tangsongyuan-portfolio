@@ -1,6 +1,7 @@
 import { expect, type Page } from "@playwright/test";
 
 export const PROJECT_SLUGS = [
+  "ncu-libseat",
   "online-address-book",
   "campus-market",
   "course-knowledge-graph",
@@ -11,6 +12,7 @@ export const PROJECT_SLUGS = [
 ];
 
 export const PROJECT_TITLES = [
+  "南昌大学图书馆抢座系统",
   "网上通讯录管理系统",
   "校园二手交易平台",
   "课程知识图谱",
@@ -21,6 +23,7 @@ export const PROJECT_TITLES = [
 ];
 
 export const PROJECT_PATH = "/projects/online-address-book";
+export const NCU_LIBSEAT_PATH = "/projects/ncu-libseat";
 
 export const NOTE_SLUGS = [
   "react-rerender-notes",
@@ -53,13 +56,13 @@ export async function gotoAndSettle(page: Page, url: string) {
   await page.evaluate(() => document.fonts.ready);
 }
 
-export async function expectProjectCard(page: Page, count = 7) {
+export async function expectProjectCard(page: Page, count = 8) {
   await expect(page.locator("main article")).toHaveCount(count, {
     timeout: 6_000,
   });
 }
 
-export async function expectProjectsLoaded(page: Page, count = 7) {
+export async function expectProjectsLoaded(page: Page, count = 8) {
   await expect(page.locator("main article")).toHaveCount(count, {
     timeout: 6_000,
   });

@@ -4,7 +4,7 @@ export const miniHttpServer: Project = {
   slug: "mini-http-server",
   title: "迷你 HTTP 服务器",
   year: "2025",
-  order: 5,
+  order: 6,
   featured: false,
   status: "课程设计",
   tags: ["系统", "网络"],

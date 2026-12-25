@@ -4,6 +4,7 @@ import { courseKnowledgeGraph } from "./course-knowledge-graph";
 import { courseQaAssistant } from "./course-qa-assistant";
 import { lightweightBlog } from "./lightweight-blog";
 import { miniHttpServer } from "./mini-http-server";
+import { ncuLibSeat } from "./ncu-libseat";
 import { onlineAddressBook } from "./online-address-book";
 import type { Project } from "./types";
 
@@ -17,13 +18,14 @@ export type {
 } from "./types";
 
 export const projects: Project[] = [
+  ncuLibSeat,
+  onlineAddressBook,
   campusMarket,
   courseKnowledgeGraph,
   lightweightBlog,
   algorithmLab,
   miniHttpServer,
   courseQaAssistant,
-  onlineAddressBook,
 ].sort((a, b) => a.order - b.order);
 
 export const projectTags = Array.from(

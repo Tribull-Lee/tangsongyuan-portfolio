@@ -10,6 +10,7 @@ const staticEntries = [
   { path: "/", changefreq: "monthly", priority: "1.0" },
   { path: "/about", changefreq: "monthly", priority: "0.8" },
   { path: "/projects", changefreq: "monthly", priority: "0.9" },
+  { path: "/projects/ncu-libseat", lastmod: "2026-12-25", changefreq: "yearly", priority: "0.8" },
   { path: "/projects/online-address-book", changefreq: "yearly", priority: "0.8" },
   { path: "/projects/campus-market", changefreq: "yearly", priority: "0.8" },
   { path: "/projects/course-knowledge-graph", changefreq: "yearly", priority: "0.8" },
@@ -62,7 +63,7 @@ async function readCollection(name, routePrefix) {
 const notes = await readCollection("notes", "/notes");
 const essays = await readCollection("essays", "/essays");
 const entries = [
-  ...staticEntries.map((entry) => ({ ...entry, lastmod: "2026-12-24" })),
+  ...staticEntries.map((entry) => ({ lastmod: "2026-12-24", ...entry })),
   ...notes,
   ...essays,
 ];

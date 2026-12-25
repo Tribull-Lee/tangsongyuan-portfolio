@@ -4,7 +4,7 @@ export const lightweightBlog: Project = {
   slug: "lightweight-blog",
   title: "轻量博客系统",
   year: "2025",
-  order: 3,
+  order: 4,
   featured: true,
   status: "开源",
   tags: ["全栈", "Web 应用"],

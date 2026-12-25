@@ -56,7 +56,13 @@ export function ProjectCard({
             to={`/projects/${project.slug}`}
             className="transition-colors duration-300 hover:text-pine"
           >
-            {project.title}
+            {project.titleLines
+              ? project.titleLines.map((line) => (
+                  <span key={line} className="inline-block">
+                    {line}
+                  </span>
+                ))
+              : project.title}
           </Link>
         </Heading>
         <span

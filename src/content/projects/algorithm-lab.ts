@@ -4,7 +4,7 @@ export const algorithmLab: Project = {
   slug: "algorithm-lab",
   title: "算法可视化实验室",
   year: "2025",
-  order: 4,
+  order: 5,
   featured: false,
   status: "开源",
   tags: ["前端", "算法"],

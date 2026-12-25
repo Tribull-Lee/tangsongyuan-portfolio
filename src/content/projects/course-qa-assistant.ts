@@ -4,7 +4,7 @@ export const courseQaAssistant: Project = {
   slug: "course-qa-assistant",
   title: "课程资料问答助手",
   year: "2026",
-  order: 6,
+  order: 7,
   featured: false,
   status: "开发中",
   tags: ["AI 应用", "全栈"],

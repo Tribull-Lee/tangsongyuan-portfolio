@@ -2,6 +2,7 @@ import { test, expect } from "./fixtures";
 import {
   ESSAY_SLUGS,
   ESSAY_TITLES_BY_DATE,
+  NCU_LIBSEAT_PATH,
   NOTE_SLUGS,
   NOTE_TITLES_BY_DATE,
   PROJECT_PATH,
@@ -190,6 +191,7 @@ test.describe("路由、直接刷新与中文 SEO", () => {
       "/projects",
       "/notes",
       "/essays",
+      NCU_LIBSEAT_PATH,
       "/projects/online-address-book",
       "/notes/react-rerender-notes",
       "/essays/library-window",
@@ -231,9 +233,9 @@ test.describe("首页次级内容", () => {
 
     const featured = page.locator('section[aria-labelledby="featured-title"]');
     await expect(featured.locator("article")).toHaveCount(3);
+    await expect(featured).toContainText("南昌大学图书馆抢座系统");
     await expect(featured).toContainText("网上通讯录管理系统");
     await expect(featured).toContainText("校园二手交易平台");
-    await expect(featured).toContainText("课程知识图谱");
     await expect(
       page.getByRole("link", { name: "查看全部项目", exact: true }),
     ).toHaveAttribute("href", "/projects");
@@ -283,23 +285,25 @@ test.describe("首页次级内容", () => {
 });
 
 test.describe("项目", () => {
-  test("项目列表包含 7 个项目，并可筛选到网上通讯录项目", async ({ page }) => {
+  test("项目列表包含 8 个项目，并可筛选到网上通讯录项目", async ({ page }) => {
     await gotoAndSettle(page, "/projects");
     await expectProjectsLoaded(page);
     const main = page.locator("main");
-    await expect(main).toContainText("7 个项目 / 共 7 个");
+    await expect(main).toContainText("8 个项目 / 共 8 个");
     const cards = main.locator("article");
-    await expect(cards.first().locator("h2")).toHaveText("网上通讯录管理系统");
-    await expect(cards.first()).toContainText("Java Web 课程的团队项目");
+    await expect(cards.first().locator("h2")).toHaveText("南昌大学图书馆抢座系统");
+    await expect(cards.first()).toContainText("本地 Windows 桌面工具");
+    await expect(cards.nth(1).locator("h2")).toHaveText("网上通讯录管理系统");
+    await expect(cards.nth(1)).toContainText("Java Web 课程的团队项目");
 
     const filters = main.getByRole("group", { name: "按标签筛选项目" });
     await filters.getByRole("button", { name: "Java Web", exact: true }).click();
     await expect(cards).toHaveCount(1);
     await expect(cards.first()).toContainText("网上通讯录管理系统");
-    await expect(main).toContainText("1 个项目 / 共 7 个");
+    await expect(main).toContainText("1 个项目 / 共 8 个");
     await filters.getByRole("button", { name: "全部", exact: true }).click();
-    await expect(cards).toHaveCount(7);
-    await expect(cards.nth(1)).toContainText("校园二手交易平台");
+    await expect(cards).toHaveCount(8);
+    await expect(cards.nth(2)).toContainText("校园二手交易平台");
   });
 
   test("项目列表支持加载、空、错误与重试状态", async ({ page }) => {
@@ -312,7 +316,7 @@ test.describe("项目", () => {
     await page.goto("/projects?state=error", { waitUntil: "networkidle" });
     await expect(page.getByRole("alert")).toHaveCount(1, { timeout: 5000 });
     await page.getByRole("button", { name: "重新加载", exact: true }).click();
-    await expect(page.locator("main article")).toHaveCount(7, { timeout: 6000 });
+    await expect(page.locator("main article")).toHaveCount(8, { timeout: 6000 });
   });
 
   test("真实项目详情页包含本人职责、代码、仓库与 PR 链接", async ({ page }) => {
@@ -350,9 +354,54 @@ test.describe("项目", () => {
       "href",
       "/projects",
     );
+    await expect(main.getByText("上一个项目", { exact: true })).toHaveCount(1);
+    await expect(main.getByText("下一个项目", { exact: true })).toHaveCount(1);
+    await expect(main).toContainText("南昌大学图书馆抢座系统");
+    await expect(main).toContainText("校园二手交易平台");
+  });
+
+  test("ncu-libseat 项目详情展示真实开源信息、截图与发行版链接", async ({
+    page,
+  }) => {
+    await gotoAndSettle(page, NCU_LIBSEAT_PATH);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: /^南昌大学\s*图书馆抢座系统$/,
+      }),
+    ).toBeVisible();
+    const main = page.locator("main");
+    await expect(main).toContainText("本地 Windows 桌面工具");
+    await expect(main).toContainText("prereserve.save");
+    await expect(main).toContainText("40006");
+    await expect(main).toContainText("WebSocket");
+    await expect(main).toContainText("Windows UI Automation");
+    await expect(main).toContainText("bot.py");
+
+    const cover = main.locator('img[src="/images/projects/ncu-libseat.png"]');
+    await expect(cover).toHaveCount(1);
+    await expect(cover).toHaveAttribute("alt", /南昌大学图书馆抢座系统/);
+    await expect(main).toContainText("真实主界面截图");
+
+    await expect(main.getByRole("link", { name: /GitHub 仓库/ })).toHaveAttribute(
+      "href",
+      "https://github.com/Tribull-Lee/ncu-libseat",
+    );
+    await expect(
+      main.getByRole("link", { name: /下载 Windows 版/ }),
+    ).toHaveAttribute(
+      "href",
+      "https://github.com/Tribull-Lee/ncu-libseat/releases/latest",
+    );
+    for (const name of ["GitHub 仓库", "下载 Windows 版"]) {
+      const link = main.getByRole("link", { name: new RegExp(name) });
+      await expect(link).toHaveAttribute("target", "_blank");
+      await expect(link).toHaveAttribute("rel", "noreferrer");
+    }
+
     await expect(main.getByText("上一个项目", { exact: true })).toHaveCount(0);
     await expect(main.getByText("下一个项目", { exact: true })).toHaveCount(1);
-    await expect(main).toContainText("校园二手交易平台");
+    await expect(main).toContainText("网上通讯录管理系统");
   });
 });
 

@@ -4,7 +4,7 @@ export const campusMarket: Project = {
   slug: "campus-market",
   title: "校园二手交易平台",
   year: "2026",
-  order: 1,
+  order: 2,
   featured: true,
   status: "课程设计",
   tags: ["全栈", "Web 应用"],

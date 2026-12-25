@@ -4,7 +4,7 @@ export const courseKnowledgeGraph: Project = {
   slug: "course-knowledge-graph",
   title: "课程知识图谱",
   year: "2026",
-  order: 2,
+  order: 3,
   featured: true,
   status: "开发中",
   tags: ["数据", "Web 应用"],

@@ -20,11 +20,13 @@ export type ProjectGalleryItem = {
   src: string;
   alt: string;
   caption: string;
+  fit?: "cover" | "contain";
 };
 
 export type Project = {
   slug: string;
   title: string;
+  titleLines?: string[];
   year: string;
   order: number;
   featured: boolean;

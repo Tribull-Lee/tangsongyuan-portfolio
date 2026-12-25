@@ -37,7 +37,7 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 | --- | --- | --- |
 | `/` | 首页 | 100svh 首屏；精选项目、技术栈、最新笔记、最新随笔、关于入口 |
 | `/about` | 关于 | 自述、教育背景、六组技能、7 条时间线、5 条奖项与荣誉、简历、社交链接 |
-| `/projects` | 项目 | 7 个项目（6 个示例 + 1 个真实项目）、标签筛选、状态与加载 / 空 / 错误 |
+| `/projects` | 项目 | 8 个项目（6 个示例 + 2 个真实项目）、标签筛选、状态与加载 / 空 / 错误 |
 | `/projects/:slug` | 项目详情 | 背景、技术选型、难点、方案、复盘、代码片段、图版、外链、上下篇 |
 | `/notes` | 笔记 | 4 篇技术笔记、加载 / 空 / 错误状态、标签筛选 |
 | `/notes/:slug` | 笔记详情 | Markdown、代码高亮、行内代码、图片、GFM 表格、上下篇 |
@@ -67,11 +67,12 @@ npm run artwork     # 可选：重新生成示例项目封面、图版与笔记�
 
 ### 项目：`src/content/projects/`
 
-- 当前共 7 个项目，按 `order` 排序：
-  - `online-address-book.ts`：**真实项目「网上通讯录管理系统」**，已排在项目列表第一位，同时在首页作为精选项目出现。内容依据公开仓库 [tigerordragon/WangShangTongXunLu](https://github.com/tigerordragon/WangShangTongXunLu) 与本人 PR [#10](https://github.com/tigerordragon/WangShangTongXunLu/pull/10)，只写入能核实的「学生本人资料模块」职责、代码、仓库与 PR 链接；封面 `public/images/projects/online-address-book.svg` 是依据实际 JSP 字段与接口绘制的示意图。
+- 当前共 8 个项目，按 `order` 排序：
+  - `ncu-libseat.ts`：**真实项目「南昌大学图书馆抢座系统」（NCU LibSeat）**，排在项目列表第一位，同时在首页作为精选项目出现。内容依据公开仓库 [Tribull-Lee/ncu-libseat](https://github.com/Tribull-Lee/ncu-libseat) 的 README、源码与 `v1.0.0` 发行版；封面 `public/images/projects/ncu-libseat.png` 由排版与仓库里的真实主界面截图合成，图版 `public/images/projects/ncu-libseat-live.png` 是该截图（账号姓名、学号与日志身份信息已由仓库作者打码）。
+  - `online-address-book.ts`：**真实项目「网上通讯录管理系统」**，同时在首页作为精选项目出现。内容依据公开仓库 [tigerordragon/WangShangTongXunLu](https://github.com/tigerordragon/WangShangTongXunLu) 与本人 PR [#10](https://github.com/tigerordragon/WangShangTongXunLu/pull/10)，只写入能核实的「学生本人资料模块」职责、代码、仓库与 PR 链接；封面 `public/images/projects/online-address-book.svg` 是依据实际 JSP 字段与接口绘制的示意图。
   - 其余 6 个仍为课程 / 自主示例项目：校园二手交易平台、课程知识图谱、轻量博客系统、算法可视化实验室、迷你 HTTP 服务器、课程资料问答助手。示例项目的代码、数据和 `example.com` 外链不是真实成果，发布前需替换或删除。
 - 每个项目一个 `*.ts` 文件；新增后需在 `index.ts` 引入并加入数组，再用 `order`、`featured` 控制顺序和首页展示。
-- 当前 `projectTags` 由 7 个项目自动汇总；`ProjectsPage` 有「全部」「Java Web」「团队项目」等筛选项。
+- 当前 `projectTags` 由 8 个项目自动汇总；`ProjectsPage` 有「全部」「桌面工具」「自动化」「Java Web」「团队项目」等筛选项。
 - 封面与图版位于 `public/images/projects/`；6 个示例项目的封面 / 图版由 `scripts/generate-artwork.py` 生成，是界面示意图而不是真实截图。
 
 ### 技术笔记：`src/content/notes/`
@@ -123,11 +124,11 @@ npm run test:unit
 npm run test:e2e
 ```
 
-- 当前 **32 项** Playwright 测试，分为无障碍 / SEO（6）、首屏与导航（8）、页面与内容（14）、写作台（4）；另有 **16 项** Vitest 单测。
-- Playwright 覆盖：全部保留路由直接刷新与中文 SEO、7 个项目详情、4 篇笔记详情、3 篇随笔详情、390px 无横向溢出、列表加载 / 空 / 错误 / 重试、项目筛选、Markdown / 高亮 / 表格 / 图片、关于页奖项与时间线、简历下载与回退、首屏构图 / 动画 / 减少动画、移动抽屉与焦点、邮箱弹窗，以及 `/contact` 已移除并返回 404 的回归检查；写作台部分覆盖登录入口、`noindex`、Markdown 预览、新增请求体、字段校验、提交成功状态与移动端布局。
+- 当前 **33 项** Playwright 测试，分为无障碍 / SEO（6）、首屏与导航（8）、页面与内容（15）、写作台（4）；另有 **16 项** Vitest 单测。
+- Playwright 覆盖：全部保留路由直接刷新与中文 SEO、8 个项目详情、4 篇笔记详情、3 篇随笔详情、390px 无横向溢出、列表加载 / 空 / 错误 / 重试、项目筛选、Markdown / 高亮 / 表格 / 图片、关于页奖项与时间线、简历下载与回退、首屏构图 / 动画 / 减少动画、移动抽屉与焦点、邮箱弹窗，以及 `/contact` 已移除并返回 404 的回归检查；写作台部分覆盖登录入口、`noindex`、Markdown 预览、新增请求体、字段校验、提交成功状态与移动端布局。
 - Vitest 覆盖：frontmatter 往返、slug / 日期 / 字段校验、摘要与阅读时间、Cookie 加密、GitHub OAuth state、新增笔记 / 随笔的 GitHub 提交、slug 冲突、未登录与跨站请求拒绝。
 - Axe WCAG A/AA 全流程 0 违规，console error / 未处理 Promise rejection 0。
-- 最近一次执行（2026-12-24）：`npm run typecheck` 通过，`npm run build` 通过，`npm test` 全部通过。
+- 最近一次执行（2026-12-25）：`npm run typecheck` 通过，`npm run build` 通过，`npm test` 全部通过（16 项 Vitest、33 项 Playwright）；新增的 ncu-libseat 详情页也通过 Axe A/AA、中文 SEO 与 390px 无横向溢出检查。
 
 ## 部署（Cloudflare Pages）
 
@@ -147,5 +148,5 @@ npm run test:e2e
 
 ## 内容状态
 
-- 按当前决定，6 个示例项目（另有 1 个真实项目）、4 篇示例笔记、3 篇示例随笔和关于页的示例时间线仍会公开；`public/resume.pdf` 仍是带占位的草稿。
+- 按当前决定，6 个示例项目（另有 2 个真实项目：网上通讯录管理系统、南昌大学图书馆抢座系统）、4 篇示例笔记、3 篇示例随笔和关于页的示例时间线仍会公开；`public/resume.pdf` 仍是带占位的草稿。
 - 首屏背景 `public/images/hero-background.webp` 仍是参考素材，头像为用户提供的卡通插画。

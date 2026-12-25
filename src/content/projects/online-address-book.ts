@@ -4,7 +4,7 @@ export const onlineAddressBook: Project = {
   slug: "online-address-book",
   title: "网上通讯录管理系统",
   year: "2026",
-  order: 0,
+  order: 1,
   featured: true,
   status: "课程设计",
   tags: ["Java Web", "团队项目"],

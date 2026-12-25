@@ -278,7 +278,9 @@ test.describe("SEO 静态文件与素材", () => {
     const essayCount = (await readdir("src/content/essays")).filter((name) =>
       name.endsWith(".md"),
     ).length;
-    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(12 + noteCount + essayCount);
+    expect((sitemap.match(/<loc>/g) ?? []).length).toBe(
+      5 + PROJECT_SLUGS.length + noteCount + essayCount,
+    );
 
     const robotsResponse = await request.get("/robots.txt");
     expect(robotsResponse.ok()).toBe(true);
